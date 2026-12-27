@@ -39,16 +39,19 @@ USE placement_analytics;
 --   'ON DUPLICATE KEY UPDATE' ensures that if this seeding script is executed
 --   multiple times, MySQL detects the duplicate unique key on 'email' and
 --   updates the role instead of throwing an ER_DUP_ENTRY (Error 1062) exception.
+--
+-- Demo accounts use real bcrypt hashes of 'password123' (local demo only).
+-- The admin account has no usable password: set a bcrypt hash of your own to enable it.
 INSERT INTO users (email, pass_hash, role) VALUES
-    ('admin@placementportal.com', '$2b$12$admin_hash_sample_secret', 'admin'),
-    ('recruiter@tcs.com',         '$2b$12$recruiter1_hash_sample',   'recruiter'),
-    ('recruiter@infosys.com',     '$2b$12$recruiter2_hash_sample',   'recruiter'),
-    ('recruiter@google.com',      '$2b$12$recruiter3_hash_sample',   'recruiter'),
-    ('alice@pes.edu',             '$2b$12$student_alice_hash',      'student'),
-    ('bob@pes.edu',               '$2b$12$student_bob_hash',        'student'),
-    ('carol@pes.edu',             '$2b$12$student_carol_hash',      'student'),
-    ('david@pes.edu',             '$2b$12$student_david_hash',      'student'),
-    ('eve@pes.edu',               '$2b$12$student_eve_hash',        'student')
+    ('admin@placementportal.com', '!login-disabled', 'admin'),
+    ('recruiter@tcs.com',         '$2a$10$hgBlM1.e8n/fsNqobEomYeFKI.PtSUNqKB9GepAbReHcL8e79xs.2',   'recruiter'),
+    ('recruiter@infosys.com',     '$2a$10$z9OZnckELOOO0fM.EwMi8edEETZliLOiKgdqJ5Ws4HYvyorSU3aZK',   'recruiter'),
+    ('recruiter@google.com',      '$2a$10$9Rc5.9ynJ/X7fmR/kYzaEudeURCffChcFY7VHFnzm2V4FjalZlrZe',   'recruiter'),
+    ('alice@pes.edu',             '$2a$10$wwf41sszWxH3sY2UPklRYuqyffXgcaglZX8A.CemSeXUQq2M0JEBK',      'student'),
+    ('bob@pes.edu',               '$2a$10$v7ahBLyaVC0cZOgYiMQaG.FNIwRyBf9.tL8EI0T85gCnDee8XpZbW',        'student'),
+    ('carol@pes.edu',             '$2a$10$MRHMfCi9Hhqt92ntc.FiKePZufxIcNLYGmUfyZ5nodCVn//KrLDrW',      'student'),
+    ('david@pes.edu',             '$2a$10$XIiPdEUB0L5jce2B.CiGV.6BUyq/Cycun6g14Bvd71Rszeyd2iQAe',      'student'),
+    ('eve@pes.edu',               '$2a$10$ENVv2GaAH8AYhiLXFR5JNuBRcPT/QLugozFJSI.FlSt8CTuprvSCm',        'student')
 ON DUPLICATE KEY UPDATE role = VALUES(role);
 
 -- ----------------------------------------------------------------------------
